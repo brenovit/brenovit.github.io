@@ -74,6 +74,9 @@ main > section { padding: 96px max(20px, calc((100vw - var(--max)) / 2)); }
   text-decoration: none; font: 500 14px var(--mono); transition: background .15s, color .15s;
 }
 .contact a:hover { background: var(--ink); color: var(--paper); }
+.contact a.cv-btn { background: var(--orange); border-color: var(--orange); color: #fff; font-weight: 600; }
+.contact a.cv-btn:hover { background: var(--ink); border-color: var(--ink); }
+.topbar nav a.nav-cv { color: var(--orange); font-weight: 600; }
 
 .player-card { margin: 0; justify-self: end; width: min(340px, 100%); }
 .player-frame {
