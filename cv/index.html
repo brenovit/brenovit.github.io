@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breno Nunes Arantes · CV</title>
+  <meta name="description" content="CV of Breno Nunes Arantes, Software Engineer (Java, Spring, Kotlin, Angular, Svelte) based in Utrecht, Netherlands.">
+  <link rel="icon" href="../img/profile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 14mm 15mm 14mm; }
+    :root { --ink: #1d1b18; --soft: #57524a; --rule: #ddd5c6; --accent: #c94a16; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); font: 400 9.6pt/1.45 "Inter", system-ui, sans-serif; background: #f3ede2; }
+    .sheet { max-width: 210mm; margin: 24px auto; background: #fff; padding: 14mm 15mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+    @media print { body { background: #fff; } .sheet { margin: 0; padding: 0; box-shadow: none; max-width: none; } .no-print { display: none !important; } }
+    a { color: inherit; text-decoration: none; }
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+    h1 { font: 800 25pt/1 "Fraunces", Georgia, serif; margin: 0 0 4px; letter-spacing: -.01em; }
+    .role { font-weight: 600; color: var(--accent); margin: 0; font-size: 11pt; }
+    .contact { text-align: right; font-size: 8.8pt; color: var(--soft); line-height: 1.6; margin: 0; }
+    .contact a { color: var(--ink); }
+    h2 { font: 600 8.6pt/1 "Inter", sans-serif; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); margin: 14px 0 7px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
+    p { margin: 0 0 6px; }
+    .summary { font-size: 9.8pt; }
+    .job { margin-bottom: 9px; break-inside: avoid; }
+    .job-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .job h3 { font: 600 10.4pt/1.3 "Inter", sans-serif; margin: 0; }
+    .job h3 span { font-weight: 400; color: var(--soft); }
+    .when { font-size: 8.8pt; color: var(--soft); white-space: nowrap; }
+    .job ul { margin: 3px 0 0; padding-left: 14px; }
+    .job li { margin: 1.5px 0; }
+    .job li::marker { color: var(--accent); }
+    .sub { font: 600 8.4pt "Inter", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin: 5px 0 0; }
+    .tech { font-size: 8.6pt; color: var(--soft); margin-top: 3px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+    .proj { break-inside: avoid; margin-bottom: 6px; }
+    .proj b { font-weight: 600; }
+    .proj a { color: var(--accent); font-size: 8.6pt; }
+    dl.skills { display: grid; grid-template-columns: 30mm 1fr; gap: 3px 10px; margin: 0; }
+    dl.skills dt { font-weight: 600; }
+    dl.skills dd { margin: 0; }
+    .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 22px; }
+    .bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; gap: 12px; padding: 12px; background: #1d1b18; }
+    .bar a { color: #fff; font: 500 13px "Inter", sans-serif; padding: 8px 14px; border: 1px solid #fff5; border-radius: 999px; }
+    .bar a.primary { background: #e0571f; border-color: #e0571f; }
+  </style>
+</head>
+<body>
+  <nav class="bar no-print">
+    <a href="../">← Back to the site</a>
+    <a class="primary" href="Breno-Nunes-Arantes-CV.pdf" download>Download PDF</a>
+  </nav>
+
+  <main class="sheet">
+    <header>
+      <div>
+        <h1>Breno Nunes Arantes</h1>
+        <p class="role">Software Engineer · Java, Spring, Kotlin, Angular, Svelte</p>
+      </div>
+      <p class="contact">
+        Utrecht, Netherlands<br>
+        <a href="mailto:breno.arantes97@gmail.com">breno.arantes97@gmail.com</a><br>
+        <a href="https://brenovit.github.io/">brenovit.github.io</a> · <a href="https://github.com/brenovit">github.com/brenovit</a><br>
+        <a href="https://www.linkedin.com/in/breno-nunes/">linkedin.com/in/breno-nunes</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p class="summary">Software engineer with ten years of experience building and modernizing business systems, mostly in Java and Spring, for banking, payments and retail. I have led applications from scratch to production, upgraded long-lived legacy systems, and worked directly with business users to build what they actually need. I bring clean architecture, solid testing and an AI-assisted way of working to the teams I join, and I enjoy mentoring and explaining complex systems simply.</p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+      <div class="job">
+        <div class="job-head"><h3>Software Engineer <span>· WAES, consultant at Rabobank · Netherlands</span></h3><span class="when">Feb 2022 – present</span></div>
+        <p class="sub">Rabobank</p>
+        <ul>
+          <li>Led a new application for a new line of business from scratch (Angular, Java and Spring Boot, Azure Functions, Cosmos DB); wrote the delivery plan covering time, scope, risk and effort, and delivered on time.</li>
+          <li>Introduced clean and onion architecture to the team and led a front-end overhaul onto Bootstrap and Kendo.</li>
+          <li>When users found parts of the product no longer fit their needs, worked with the team to remove them and keep what served the business, then partnered directly with business users on the replacement.</li>
+          <li>Built a Svelte Excel add-in connecting business spreadsheets to Azure SQL, later evolved into a full REST API client, building a trusted working relationship between development and business.</li>
+          <li>Built a Kotlin service with Spring and Quartz that runs the business's asynchronous flows as scheduled jobs, tracks every step, and integrates with the existing front end through an API.</li>
+          <li>Brought an AI-assisted way of working to the team and used it to upgrade the core libraries of a 14-year-old legacy application.</li>
+          <li>Led a new branching strategy enabling fast, safe production releases of that legacy application.</li>
+        </ul>
+        <p class="sub">WAES</p>
+        <ul>
+          <li>Member of the CTO office: researched emerging technologies (AI, quantum computing, blockchain) and presented them to senior management.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><h3>Software Engineer Consultant <span>· Avenue Code (client: GAP) · Belo Horizonte, remote</span></h3><span class="when">Aug 2020 – Jan 2022</span></div>
+        <ul>
+          <li>Maintained a business-critical product-planning platform of 10+ microservices for a major US specialty clothing retailer, in a 13-person team across Brazil, India and the US.</li>
+          <li>Became the team's go-to technical lead: architecture, planning, Git flow and mentoring; introduced TDD, SOLID and DDD practices.</li>
+          <li>Rebuilt services with clean architecture and DDD, raised Sonar quality gates, and added Cucumber and Wiremock end-to-end tests.</li>
+        </ul>
+        <p class="tech">Java, Spring Boot, AngularJS, MongoDB, RabbitMQ, Kafka, PCF, Azure, Jenkins, New Relic, Splunk</p>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><h3>Web Developer, Junior to III <span>· WEX (formerly Unik) · Salvador, Brazil</span></h3><span class="when">Jun 2017 – Aug 2020</span></div>
+        <ul>
+          <li>Worked across benefits, authorization, travel, freight and fleet teams on 10+ Java EE and C# applications for the South American market.</li>
+          <li>Built the CI/CD pipelines with Jenkins, Sonar and Artifactory on Docker, sharply reducing deployment errors and time.</li>
+          <li>Refactored legacy applications to Spring Boot and built new front ends in Vue and Angular; started the team's DevOps and TDD practices and gave a meetup talk on software quality.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><h3>Full-stack Software Engineer <span>· Freelance, Torrebras</span></h3><span class="when">2020 – 2021</span></div>
+        <ul>
+          <li>Built two full-stack applications alone, from requirements and contract to production: a warehouse request manager and a training-expiry and badge generator (Java 11, Spring, Angular).</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><h3>Software Developer Trainee <span>· ip3 Soluções · Salvador, Brazil</span></h3><span class="when">Jul 2016 – Jun 2017</span></div>
+        <ul>
+          <li>Maintained ASP.NET, Windows Services and SQL Server systems for SMS and email marketing; built a Telegram bot later used for incident and server alerts.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected side projects</h2>
+      <div class="grid">
+        <div class="proj"><b>gezellang</b>: Dutch-learning app built on real video clips with interactive subtitles and spaced repetition. Kotlin, PostgreSQL, React Native, Python and WhisperX. <a href="https://gezellang.com/">gezellang.com</a></div>
+        <div class="proj"><b>gity</b>: AI git commit agent CLI that groups changes into Conventional Commits; supports Ollama, Claude and Gemini. TypeScript. <a href="https://www.npmjs.com/package/@brenovit/gity">npm</a></div>
+        <div class="proj"><b>SmartCV</b>: local-first AI career journal that writes tailored CVs in XYZ format. TypeScript, Ollama, SQLite. <a href="https://github.com/brenovit/smartcv">GitHub</a></div>
+        <div class="proj"><b>MyMoney</b>: self-hosted finance app with AI parsing of bank statements and a Dutch Box 3 tax helper. SvelteKit, PostgreSQL, pgvector.</div>
+        <div class="proj"><b>Echo Play</b>: language learning through live conversation, translation and flashcards. SvelteKit, Convex.</div>
+        <div class="proj"><b>Homelab</b>: Proxmox server with VMs managed through Shell and Ansible, hosting my own projects.</div>
+      </div>
+    </section>
+
+    <div class="two">
+      <section>
+        <h2>Skills</h2>
+        <dl class="skills">
+          <dt>Languages</dt><dd>Java, Kotlin, TypeScript, JavaScript, C#, SQL, Python, Shell</dd>
+          <dt>Back end</dt><dd>Spring Boot, Spring Data and Security, Quartz, REST and SOAP, Azure Functions</dd>
+          <dt>Front end</dt><dd>Angular, Svelte and SvelteKit, Vue, Office add-ins</dd>
+          <dt>Data</dt><dd>Azure SQL, Cosmos DB, PostgreSQL, Oracle, MongoDB, SQL Server</dd>
+          <dt>DevOps</dt><dd>Azure DevOps, Jenkins, Docker, Sonar, Git, Ansible, Proxmox</dd>
+          <dt>Practices</dt><dd>Clean and onion architecture, DDD, TDD, SOLID, Scrum, AI-assisted development (Claude)</dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Education</h2>
+        <p><b>Specialization in Software Engineering</b><br>Estácio, Salvador · 2017 – 2019</p>
+        <p><b>Technologist in Analysis and Systems Development</b><br>Unijorge, Salvador · 2015 – 2017</p>
+        <h2>Certifications</h2>
+        <p>Oracle Certified Foundations Associate, Java (1Z0-811)</p>
+        <h2>Languages</h2>
+        <p>Portuguese (native) · English (fluent) · Dutch (basic)</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
