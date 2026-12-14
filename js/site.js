@@ -26,15 +26,78 @@
     var vh = window.innerHeight;
     var progress = (vh * 0.6 - r.top) / r.height;
     progress = Math.max(0, Math.min(1, progress));
-    var pct = (progress * 100).toFixed(2) + "%";
-    fill.style.width = pct;
-    plane.style.left = pct;
+    // The plane travels inside the track, so it never overlaps the "Utrecht, NL" label.
+    var travel = fill.parentNode.clientWidth - plane.offsetWidth;
+    var x = progress * travel;
+    fill.style.width = (x + plane.offsetWidth / 2) + "px";
+    plane.style.left = x + "px";
+  }
+
+  /* ---------- top bar: blend colours with the section underneath, highlight the section in view ---------- */
+  var topbar = document.querySelector(".topbar");
+  var THEMES = {               // background rgb, ink, accent
+    top:       [[243, 237, 226], [29, 27, 24], [224, 87, 31]],
+    story:     [[243, 237, 226], [29, 27, 24], [224, 87, 31]],
+    timeline:  [[235, 227, 212], [29, 27, 24], [224, 87, 31]],
+    dashboard: [[18, 20, 23], [230, 237, 243], [126, 231, 135]],
+    arcade:    [[7, 6, 13], [233, 230, 255], [255, 79, 216]]
+  };
+  var sections = Object.keys(THEMES).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var navLinks = {};
+  document.querySelectorAll('.topbar nav a[href^="#"]').forEach(function (a) { navLinks[a.getAttribute("href").slice(1)] = a; });
+
+  function mix(a, b, t) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }); }
+  function rgb(c) { return "rgb(" + c.join(",") + ")"; }
+  function lum(c) { return (c[0] * 299 + c[1] * 587 + c[2] * 114) / 1000; }
+
+  function updateBar() {
+    var barH = topbar.offsetHeight;
+    document.documentElement.style.setProperty("--topbar-h", barH + "px");
+    var vh = window.innerHeight, blend = 90;
+
+    // Colours: the section under the bar, fading into the next one over the last `blend` px.
+    var cur = 0;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= barH) cur = i;
+    }
+    var a = THEMES[sections[cur].id], b = a, t = 0;
+    var next = sections[cur + 1];
+    if (next) {
+      var dist = next.getBoundingClientRect().top - barH;
+      if (dist < blend) { b = THEMES[next.id]; t = 1 - Math.max(0, dist) / blend; }
+    }
+    var bg = mix(a[0], b[0], t), acc = mix(a[2], b[2], t);
+    // Ink flips with the blended background so the menu stays readable mid-blend.
+    var dark = (bg[0] * 299 + bg[1] * 587 + bg[2] * 114) / 1000 < 128;
+    var ink = dark ? (lum(a[0]) < 128 ? a[1] : b[1]) : (lum(a[0]) >= 128 ? a[1] : b[1]);
+    if (!dark && lum(acc) > 170) acc = [224, 87, 31];
+    topbar.style.setProperty("--bar-bg", bg.join(","));
+    topbar.style.setProperty("--bar-ink", rgb(ink));
+    topbar.style.setProperty("--bar-accent", rgb(acc));
+    topbar.style.setProperty("--bar-rule", dark ? "rgba(255,255,255,.12)" : "rgba(29,27,24,.14)");
+
+    // Highlight: each link's weight is how much of the viewport its section fills.
+    var weights = {}, max = 0;
+    Object.keys(navLinks).forEach(function (id) {
+      var el = document.getElementById(id); if (!el) return;
+      var r = el.getBoundingClientRect();
+      var seen = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, barH));
+      var w = seen / (vh - barH);                 // share of the screen this section fills
+      weights[id] = w; if (w > max) max = w;
+    });
+    Object.keys(navLinks).forEach(function (id) {
+      var w = max > 0 ? Math.pow((weights[id] || 0) / max, 3) : 0;   // sharpen so one link leads
+      if ((weights[id] || 0) < 0.15) w = 0;
+      navLinks[id].style.setProperty("--w", w.toFixed(3));
+      if (w > 0.99) navLinks[id].setAttribute("aria-current", "true"); else navLinks[id].removeAttribute("aria-current");
+    });
   }
   var ticking = false;
   window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(function () { updateRoute(); ticking = false; }); }
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { updateRoute(); updateBar(); ticking = false; }); }
   }, { passive: true });
-  window.addEventListener("resize", updateRoute);
+  window.addEventListener("resize", function () { updateRoute(); updateBar(); });
+  updateBar();
   updateRoute();
 
   /* ---------- live GitHub dashboard ---------- */
@@ -68,6 +131,7 @@
     return "just now";
   }
   function countUp(el, to) {
+    if (typeof to !== "number" || isNaN(to)) { el.textContent = "–"; return; }
     if (reduceMotion) { el.textContent = to; return; }
     var start = performance.now(), dur = 900;
     (function step(t) {
